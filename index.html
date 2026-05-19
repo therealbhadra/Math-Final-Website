@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Understanding the Ratio Test</title>
+
+  <!-- KaTeX -->
+  <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer
+    src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer
+    src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body);"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+      background-color: #f4f7fb;
+      color: #222;
+      line-height: 1.6;
+    }
+
+    h1, h2 {
+      color: #080f1a;
+    }
+
+    .section {
+      background: rgb(222, 207, 236);
+      padding: 20px;
+      margin-bottom: 25px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    button {
+      background-color: #1565c0;
+      color: rgb(28, 16, 16);
+      border: none;
+      padding: 10px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background-color: #0d47a1;
+    }
+
+    input {
+      padding: 8px;
+      margin-top: 8px;
+      width: 100px;
+    }
+
+    .feedback {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    .practice {
+      margin-bottom: 20px;
+      padding: 15px;
+      background-color: #eef4ff;
+      border-radius: 8px;
+    }
+
+    .solution {
+      display: none;
+      margin-top: 10px;
+      background-color: #fff8dc;
+      padding: 10px;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="section">
+    <h1>Understanding the Ratio Test</h1>
+
+    <p><strong>Name:</strong> Bhadra</p>
+
+    <p>
+      <strong>Learning Objective:</strong>
+      After using this website, you should be able to determine whether
+      an infinite series converges or diverges using the Ratio Test.
+    </p>
+  </div>
+
+  <div class="section">
+    <h2>What is the Ratio Test?</h2>
+
+    <p>
+      The Ratio Test is used to determine whether an infinite series
+      converges or diverges.
+    </p>
+
+    <p>
+      Suppose we have a series:
+    </p>
+
+    <p>
+      \[
+      \sum_{n=1}^{\infty} a_n
+      \]
+    </p>
+
+    <p>
+      The Ratio Test looks at the limit:
+    </p>
+
+    <p>
+      \[
+      L = \lim_{n \to \infty} \left|
+      \frac{a_{n+1}}{a_n}
+      \right|
+      \]
+    </p>
+
+    <p>
+      Then:
+    </p>
+
+    <ul>
+      <li>If \(L < 1\), the series converges.</li>
+      <li>If \(L > 1\) or \(L = \infty\), the series diverges.</li>
+      <li>If \(L = 1\), the test is inconclusive.</li>
+    </ul>
+
+    <p>
+      The Ratio Test is especially useful for series involving factorials
+      and exponentials.
+    </p>
+  </div>
+
+  <div class="section">
+    <h2>Worked Example 1</h2>
+
+    <p>Determine whether the series converges:</p>
+
+    <p>
+      \[
+      \sum_{n=1}^{\infty} \frac{1}{n!}
+      \]
+    </p>
+
+    <h3>Step 1: Identify \(a_n\)</h3>
+
+    <p>
+      \[
+      a_n = \frac{1}{n!}
+      \]
+    </p>
+
+    <h3>Step 2: Find \(a_{n+1}\)</h3>
+
+    <p>
+      \[
+      a_{n+1} = \frac{1}{(n+1)!}
+      \]
+    </p>
+
+    <h3>Step 3: Form the ratio</h3>
+
+    <p>
+      \[
+      \left|
+      \frac{a_{n+1}}{a_n}
+      \right|
+      =
+      \frac{1/(n+1)!}{1/n!}
+      \]
+    </p>
+
+    <p>
+      Simplify:
+    </p>
+
+    <p>
+      \[
+      =
+      \frac{n!}{(n+1)!}
+      =
+      \frac{1}{n+1}
+      \]
+    </p>
+
+    <h3>Step 4: Take the limit</h3>
+
+    <p>
+      \[
+      \lim_{n \to \infty} \frac{1}{n+1} = 0
+      \]
+    </p>
+
+    <h3>Conclusion</h3>
+
+    <p>
+      Since \(0 < 1\), the series converges by the Ratio Test.
+    </p>
+  </div>
+
+  <div class="section">
+    <h2>Worked Example 2</h2>
+
+    <p>Determine whether the series converges:</p>
+
+    <p>
+      \[
+      \sum_{n=1}^{\infty} 3^n
+      \]
+    </p>
+
+    <h3>Step 1: Identify \(a_n\)</h3>
+
+    <p>
+      \[
+      a_n = 3^n
+      \]
+    </p>
+
+    <h3>Step 2: Find \(a_{n+1}\)</h3>
+
+    <p>
+      \[
+      a_{n+1} = 3^{n+1}
+      \]
+    </p>
+
+    <h3>Step 3: Form the ratio</h3>
+
+    <p>
+      \[
+      \left|
+      \frac{a_{n+1}}{a_n}
+      \right|
+      =
+      \frac{3^{n+1}}{3^n}
+      = 3
+      \]
+    </p>
+
+    <h3>Step 4: Take the limit</h3>
+
+    <p>
+      \[
+      \lim_{n \to \infty} 3 = 3
+      \]
+    </p>
+
+    <h3>Conclusion</h3>
+
+    <p>
+      Since \(3 > 1\), the series diverges by the Ratio Test.
+    </p>
+  </div>
+
+  <div class="section">
+    <h2>Interactive Ratio Test Checker</h2>
+
+    <p>
+      Enter a value for \(L\) from the Ratio Test and see the conclusion.
+    </p>
+
+    <input type="number" id="ratioInput" step="0.01" placeholder="Enter L">
+
+    <br>
+
+    <button onclick="checkRatio()">Check Result</button>
+
+    <div id="ratioResult" class="feedback"></div>
+  </div>
+
+  <div class="section">
+    <h2>Practice Problems</h2>
+
+    <!-- Problem 1 -->
+    <div class="practice">
+      <p>
+        1.
+        \[
+        \sum \frac{2^n}{n!}
+        \]
+      </p>
+
+      <input type="text" id="p1" placeholder="converges/diverges">
+      <button onclick="checkAnswer('p1', 'converges', 's1')">Check</button>
+
+      <div id="s1" class="solution">
+        The Ratio Test gives \(L = 0\), so the series converges.
+      </div>
+    </div>
+
+    <!-- Problem 2 -->
+    <div class="practice">
+      <p>
+        2.
+        \[
+        \sum 5^n
+        \]
+      </p>
+
+      <input type="text" id="p2" placeholder="converges/diverges">
+      <button onclick="checkAnswer('p2', 'diverges', 's2')">Check</button>
+
+      <div id="s2" class="solution">
+        The Ratio Test gives \(L = 5\), so the series diverges.
+      </div>
+    </div>
+
+    <!-- Problem 3 -->
+    <div class="practice">
+      <p>
+        3.
+        \[
+        \sum \frac{n}{2^n}
+        \]
+      </p>
+
+      <input type="text" id="p3" placeholder="converges/diverges">
+      <button onclick="checkAnswer('p3', 'converges', 's3')">Check</button>
+
+      <div id="s3" class="solution">
+        The Ratio Test gives \(L = \frac{1}{2}\), so the series converges.
+      </div>
+    </div>
+
+    <!-- Problem 4 -->
+    <div class="practice">
+      <p>
+        4.
+        \[
+        \sum \frac{n!}{10^n}
+        \]
+      </p>
+
+      <input type="text" id="p4" placeholder="converges/diverges">
+      <button onclick="checkAnswer('p4', 'diverges', 's4')">Check</button>
+
+      <div id="s4" class="solution">
+        The Ratio Test gives \(L = \infty\), so the series diverges.
+      </div>
+    </div>
+
+    <!-- Problem 5 -->
+    <div class="practice">
+      <p>
+        5.
+        \[
+        \sum \frac{1}{3^n}
+        \]
+      </p>
+
+      <input type="text" id="p5" placeholder="converges/diverges">
+      <button onclick="checkAnswer('p5', 'converges', 's5')">Check</button>
+
+      <div id="s5" class="solution">
+        The Ratio Test gives \(L = \frac{1}{3}\), so the series converges.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function checkRatio() {
+      const value = parseFloat(document.getElementById("ratioInput").value);
+      const result = document.getElementById("ratioResult");
+
+      if (isNaN(value)) {
+        result.innerHTML = "Please enter a valid number.";
+        return;
+      }
+
+      if (value < 1) {
+        result.innerHTML =
+          "Since L < 1, the series converges.";
+      }
+      else if (value > 1) {
+        result.innerHTML =
+          "Since L > 1, the series diverges.";
+      }
+      else {
+        result.innerHTML =
+          "Since L = 1, the Ratio Test is inconclusive.";
+      }
+    }
+
+    function checkAnswer(inputId, correctAnswer, solutionId) {
+      const userAnswer =
+        document.getElementById(inputId)
+        .value
+        .toLowerCase()
+        .trim();
+
+      const solution =
+        document.getElementById(solutionId);
+
+      if (userAnswer === correctAnswer) {
+        alert("Correct!");
+        solution.style.display = "none";
+      } else {
+        alert("Incorrect. Review the solution below.");
+        solution.style.display = "block";
+      }
+    }
+  </script>
+
+</body>
+</html>
